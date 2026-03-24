@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDAS ATELIER — Gold. Reimagined.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #080807;
+  --deep: #0E0D0B;
+  --stone: #161512;
+  --gold: #C9A84C;
+  --gold-light: #E8D5A3;
+  --gold-dim: #8A6E2C;
+  --white: #F2EDE4;
+  --off-white: #D4CCBB;
+  --muted: #6B6560;
+  --border: rgba(201,168,76,0.15);
+  --border-soft: rgba(242,237,228,0.08);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', 'Helvetica Neue', sans-serif;
+  --transition: 600ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-fast: 200ms ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 80ms ease, width 300ms ease, height 300ms ease, background 300ms ease;
+  mix-blend-mode: normal;
+}
+.cursor-ring {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 200ms ease, width 300ms ease, height 300ms ease, border-color 300ms ease;
+}
+.cursor.hover { width: 14px; height: 14px; background: var(--gold-light); }
+.cursor-ring.hover { width: 48px; height: 48px; border-color: var(--gold); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+
+/* SELECTION */
+::selection { background: var(--gold-dim); color: var(--black); }
+
+/* TYPOGRAPHY */
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 300; line-height: 1.05; }
+h1 { font-size: clamp(52px, 7vw, 96px); letter-spacing: -0.02em; }
+h2 { font-size: clamp(36px, 4.5vw, 64px); letter-spacing: -0.01em; }
+h3 { font-size: clamp(22px, 2.5vw, 32px); }
+h4 { font-size: clamp(16px, 1.8vw, 22px); }
+
+p { line-height: 1.75; color: var(--off-white); font-weight: 300; }
+
+/* UTILITY */
+.gold { color: var(--gold); }
+.muted { color: var(--muted); }
+.serif { font-family: var(--serif); }
+.upper { text-transform: uppercase; letter-spacing: 0.2em; font-size: 11px; }
+.center { text-align: center; }
+.hidden { opacity: 0; transform: translateY(24px); }
+.visible { opacity: 1; transform: translateY(0); transition: opacity 800ms ease, transform 800ms ease; }
+
+hr.gold-line {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.3;
+  margin: 48px 0;
+}
+
+/* NAVIGATION */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 28px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background var(--transition), padding var(--transition);
+}
+nav.scrolled {
+  background: rgba(8,8,7,0.96);
+  backdrop-filter: blur(12px);
+  padding: 18px 60px;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+.nav-logo span.sub {
+  font-size: 8px;
+  letter-spacing: 0.6em;
+  color: var(--gold);
+  margin-top: 3px;
+}
+.nav-links {
+  display: flex;
+  gap: 44px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--off-white);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color var(--transition-fast);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 300ms ease;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-right {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.nav-util-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: color var(--transition-fast);
+}
+.nav-util-btn:hover { color: var(--gold); }
+.nav-currency {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.nav-currency span {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  cursor: none;
+  padding: 2px 6px;
+  border-radius: 2px;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.nav-currency span.active, .nav-currency span:hover {
+  color: var(--gold);
+  background: rgba(201,168,76,0.08);
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+  overflow: hidden;
+}
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 80%, rgba(201,168,76,0.06) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 30% 20%, rgba(201,168,76,0.03) 0%, transparent 60%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 40px;
+}
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+}
+.hero-title {
+  opacity: 0;
+  animation: fadeUp 1.2s ease 0.8s forwards;
+  margin-bottom: 28px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  font-size: clamp(14px, 1.5vw, 18px);
+  color: var(--muted);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.2s forwards;
+  margin-bottom: 56px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-cta {
+  opacity: 0;
+  animation: fadeUp 1s ease 1.6s forwards;
+}
+.btn-ghost {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  padding: 16px 48px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: color var(--transition-fast);
+  cursor: none;
+}
+.btn-ghost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 400ms ease;
+}
+.btn-ghost:hover::before { transform: scaleX(1); }
+.btn-ghost:hover { color: var(--black); }
+.btn-ghost span { position: relative; z-index: 1; }
+
+.btn-gold {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+  padding: 18px 52px;
+  background: var(--gold);
+  position: relative;
+  overflow: hidden;
+  transition: background var(--transition-fast), transform 200ms ease;
+  cursor: none;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeIn 1s ease 2.2s forwards;
+}
+.hero-scroll span {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+/* HERO VISUAL — Abstract gold object */
+.hero-object {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 380px;
+  height: 380px;
+  opacity: 0;
+  animation: fadeIn 1.5s ease 1s forwards;
+}
+.hero-object svg { width: 100%; height: 100%; animation: float 8s ease-in-out infinite; }
+
+/* SECTION BASE */
+section {
+  padding: 120px 60px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+section.full {
+  max-width: none;
+  padding: 0;
+}
+
+/* PRODUCT PILLARS */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.pillar-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  background: var(--stone);
+  cursor: none;
+}
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8,8,7,0.85) 0%, transparent 50%);
+  z-index: 1;
+  transition: opacity var(--transition);
+}
+.pillar-card:hover::before { opacity: 0.7; }
+.pillar-visual {
+  width: 100%;
+  height: 100%;
+  transition: transform 800ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pillar-card:hover .pillar-visual { transform: scale(1.04); }
+.pillar-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px;
+  z-index: 2;
+}
+.pillar-cat {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 8px;
+}
+.pillar-name {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--white);
+  display: block;
+  margin-bottom: 12px;
+}
+.pillar-from {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+}
+.pillar-arrow {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(10px);
+  opacity: 0;
+  transition: all 400ms ease;
+}
+.pillar-card:hover .pillar-arrow { opacity: 1; transform: translateX(0); }
+
+/* SECTION HEADER */
+.section-header {
+  margin-bottom: 64px;
+}
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 20px;
+}
+.section-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+.section-split p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* FEATURED PRODUCT */
+.featured {
+  display: grid;
+  grid-template-columns: 60fr 40fr;
+  min-height: 80vh;
+  background: var(--stone);
+}
+.featured-visual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0E0D0B 0%, #1A1712 100%);
+}
+.featured-info {
+  padding: 80px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--border);
+}
+.featured-badge {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  margin-bottom: 32px;
+  width: fit-content;
+}
+.featured-price {
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--gold);
+  margin: 20px 0 8px;
+}
+.featured-price-note {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 40px;
+}
+.featured-specs {
+  list-style: none;
+  margin-bottom: 48px;
+}
+.featured-specs li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 13px;
+  color: var(--muted);
+}
+.featured-specs li span { color: var(--off-white); }
+
+/* PROCESS */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.process-card {
+  background: var(--stone);
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.process-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+.process-card:hover::before { opacity: 1; }
+.process-num {
+  font-family: var(--serif);
+  font-size: 64px;
+  font-weight: 300;
+  color: rgba(201,168,76,0.12);
+  line-height: 1;
+  margin-bottom: 32px;
+  display: block;
+}
+.process-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+}
+.process-title {
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: block;
+}
+.process-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* TESTIMONIALS */
+.testimonials-section {
+  background: var(--stone);
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+}
+.testimonial {
+  padding: 48px 40px;
+  border: 1px solid var(--border);
+  position: relative;
+}
+.quote-mark {
+  font-family: var(--serif);
+  font-size: 96px;
+  line-height: 0.8;
+  color: var(--gold);
+  opacity: 0.2;
+  display: block;
+  margin-bottom: 24px;
+}
+.testimonial-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--off-white);
+  margin-bottom: 28px;
+}
+.testimonial-attr {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* LIMITED EDITION */
+.limited-section {
+  background: var(--stone);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 70vh;
+}
+.limited-visual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+}
+.limited-info {
+  padding: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.edition-number {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  margin-bottom: 48px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.edition-dots {
+  display: flex;
+  gap: 4px;
+}
+.edition-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.3;
+}
+.edition-dot.sold { opacity: 0.06; }
+.edition-dot.available { opacity: 1; }
+.remain-count {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.remain-label {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 32px;
+}
+
+/* CREDENTIALS */
+.credentials-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.credential-item {
+  padding: 48px 40px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: background var(--transition-fast);
+}
+.credential-item:last-child { border-right: none; }
+.credential-item:hover { background: rgba(201,168,76,0.04); }
+.credential-value {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 8px;
+}
+.credential-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* PRODUCT PAGE SECTION */
+.product-page {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 0;
+  min-height: 90vh;
+  background: var(--stone);
+}
+.product-gallery {
+  position: sticky;
+  top: 80px;
+  height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+}
+.product-main-img {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+.product-thumbnails {
+  display: flex;
+  gap: 2px;
+  height: 80px;
+}
+.product-thumb {
+  flex: 1;
+  background: var(--deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  opacity: 0.5;
+  transition: opacity var(--transition-fast);
+  border-top: 1px solid transparent;
+  transition: all var(--transition-fast);
+}
+.product-thumb:hover, .product-thumb.active {
+  opacity: 1;
+  border-top-color: var(--gold);
+}
+.product-info {
+  padding: 64px 60px;
+  overflow-y: auto;
+}
+.product-category-tag {
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 16px;
+}
+.product-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.product-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 40px;
+}
+.product-price {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.product-price-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+/* VARIANT SELECTORS */
+.variant-group {
+  margin-bottom: 32px;
+}
+.variant-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 12px;
+}
+.variant-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.variant-pill {
+  padding: 10px 24px;
+  border: 1px solid var(--border-soft);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  cursor: none;
+  transition: all var(--transition-fast);
+  background: transparent;
+  font-family: var(--sans);
+}
+.variant-pill:hover { border-color: var(--gold); color: var(--gold-light); }
+.variant-pill.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201,168,76,0.06);
+}
+.swatch-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.material-swatch {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: none;
+  border: 2px solid transparent;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  position: relative;
+}
+.material-swatch:hover { transform: scale(1.08); }
+.material-swatch.active { border-color: var(--gold); }
+.material-swatch .swatch-inner {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+}
+.swatch-gold .swatch-inner { background: radial-gradient(circle at 35% 35%, #F0D97A, #C9A84C, #8A6E2C); }
+.swatch-rose .swatch-inner { background: radial-gradient(circle at 35% 35%, #F5C5A3, #E8956D, #B5622C); }
+.swatch-platinum .swatch-inner { background: radial-gradient(circle at 35% 35%, #EFEFEF, #C0C0C0, #808080); }
+.swatch-black .swatch-inner { background: radial-gradient(circle at 35% 35%, #3D3D3D, #1A1A1A, #080808); }
+
+/* CTA AREA */
+.product-cta {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.btn-commission {
+  width: 100%;
+  padding: 20px;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: background var(--transition-fast), transform 200ms ease;
+}
+.btn-commission:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-consult {
+  width: 100%;
+  padding: 18px;
+  background: transparent;
+  color: var(--off-white);
+  border: 1px solid var(--border);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all var(--transition-fast);
+}
+.btn-consult:hover { border-color: var(--gold); color: var(--gold); }
+.delivery-note {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* SPECS ACCORDION */
+.specs-accordion {
+  margin-top: 48px;
+  border-top: 1px solid var(--border-soft);
+}
+.spec-item {
+  border-bottom: 1px solid var(--border-soft);
+}
+.spec-header {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--off-white);
+  transition: color var(--transition-fast);
+}
+.spec-header:hover { color: var(--gold); }
+.spec-icon {
+  width: 18px;
+  height: 18px;
+  position: relative;
+  flex-shrink: 0;
+}
+.spec-icon::before, .spec-icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+.spec-icon::before { width: 12px; height: 1px; top: 50%; left: 3px; transform: translateY(-50%); }
+.spec-icon::after { width: 1px; height: 12px; left: 50%; top: 3px; transform: translateX(-50%); }
+.spec-item.open .spec-icon::after { transform: translateX(-50%) rotate(90deg); opacity: 0; }
+.spec-body {
+  padding: 0 0 24px;
+  display: none;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.spec-item.open .spec-body { display: block; }
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(242,237,228,0.04);
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-key { color: var(--muted); font-size: 12px; }
+.spec-val { color: var(--off-white); font-size: 12px; text-align: right; }
+
+/* CUSTOMIZATION FLOW */
+.commission-flow {
+  background: var(--black);
+  min-height: 100vh;
+  padding: 120px 60px;
+}
+.flow-progress {
+  display: flex;
+  align-items: center;
+  margin-bottom: 80px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  position: relative;
+  cursor: none;
+}
+.flow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 100%;
+  height: 1px;
+  background: var(--border-soft);
+}
+.flow-step.active:not(:last-child)::after,
+.flow-step.done:not(:last-child)::after {
+  background: linear-gradient(90deg, var(--gold), rgba(201,168,76,0.3));
+}
+.step-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+  background: var(--black);
+  transition: all 400ms ease;
+}
+.flow-step.active .step-dot {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201,168,76,0.08);
+}
+.flow-step.done .step-dot {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--black);
+}
+.step-label {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.flow-step.active .step-label { color: var(--gold); }
+
+/* COMMISSION PANELS */
+.commission-panel {
+  max-width: 960px;
+  margin: 0 auto;
+  display: none;
+}
+.commission-panel.active { display: block; }
+
+/* PRODUCT SELECTOR */
+.product-select-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.product-select-card {
+  background: var(--stone);
+  padding: 40px 32px;
+  cursor: none;
+  border: 2px solid transparent;
+  transition: border-color 300ms ease, background 300ms ease;
+  text-align: center;
+}
+.product-select-card.selected, .product-select-card:hover {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.04);
+}
+.product-select-card .product-img-placeholder {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+/* MATERIAL SELECTOR */
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.material-card {
+  background: var(--stone);
+  padding: 28px;
+  cursor: none;
+  border: 1px solid var(--border-soft);
+  transition: border-color 300ms ease;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.material-card.selected, .material-card:hover { border-color: var(--gold); }
+.material-swatch-large {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.material-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--white);
+  display: block;
+  margin-bottom: 4px;
+}
+.material-detail {
+  font-size: 12px;
+  color: var(--muted);
+}
+.material-price {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--gold);
+  font-family: var(--serif);
+  white-space: nowrap;
+}
+
+/* ENGRAVING PANEL */
+.engrave-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.engrave-preview {
+  background: var(--stone);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.engrave-text-display {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-align: center;
+  max-width: 200px;
+  word-break: break-word;
+  font-style: italic;
+}
+.engrave-form { display: flex; flex-direction: column; gap: 24px; }
+.form-field { display: flex; flex-direction: column; gap: 8px; }
+.form-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.form-input {
+  background: var(--stone);
+  border: 1px solid var(--border-soft);
+  padding: 14px 18px;
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  transition: border-color var(--transition-fast);
+  outline: none;
+}
+.form-input:focus { border-color: var(--gold); }
+.char-count { font-size: 11px; color: var(--muted); text-align: right; }
+
+/* CHECKOUT */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 0;
+  min-height: 100vh;
+  background: var(--black);
+}
+.checkout-main {
+  padding: 80px 72px;
+  border-right: 1px solid var(--border);
+}
+.checkout-sidebar {
+  padding: 80px 48px;
+  background: var(--stone);
+}
+.checkout-step-nav {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 56px;
+}
+.checkout-step-link {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  padding-bottom: 8px;
+  border-bottom: 1px solid transparent;
+  transition: all var(--transition-fast);
+}
+.checkout-step-link.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-full { grid-column: 1 / -1; }
+
+.delivery-option {
+  border: 1px solid var(--border-soft);
+  padding: 20px 24px;
+  cursor: none;
+  transition: border-color var(--transition-fast);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.delivery-option:hover, .delivery-option.selected { border-color: var(--gold); }
+.delivery-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-fast);
+}
+.delivery-option.selected .delivery-radio { border-color: var(--gold); }
+.delivery-radio-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.delivery-option.selected .delivery-radio-inner { opacity: 1; }
+.delivery-name { font-size: 13px; color: var(--white); margin-bottom: 4px; display: block; }
+.delivery-detail { font-size: 12px; color: var(--muted); }
+.delivery-price { margin-left: auto; font-size: 13px; color: var(--gold); flex-shrink: 0; }
+
+/* ORDER SUMMARY */
+.order-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-soft);
+  align-items: flex-start;
+}
+.order-item-img {
+  width: 64px;
+  height: 64px;
+  background: var(--deep);
+  border: 1px solid var(--border-soft);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.order-item-name {
+  font-size: 13px;
+  color: var(--white);
+  margin-bottom: 4px;
+  display: block;
+}
+.order-item-detail {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.order-item-price {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--gold);
+  font-family: var(--serif);
+  flex-shrink: 0;
+}
+.order-total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 13px;
+}
+.order-total-row.total {
+  font-size: 16px;
+  color: var(--white);
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  padding-top: 20px;
+}
+.order-total-row.deposit {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(201,168,76,0.06);
+  border: 1px solid var(--border);
+}
+.trust-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-soft);
+}
+.trust-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+.trust-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+/* FOOTER */
+footer {
+  background: var(--deep);
+  border-top: 1px solid var(--border);
+  padding: 80px 60px 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 64px;
+}
+.footer-brand-name {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--white);
+  display: block;
+  margin-bottom: 12px;
+}
+.footer-tagline {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+  font-family: var(--serif);
+  margin-bottom: 32px;
+}
+.footer-socials {
+  display: flex;
+  gap: 20px;
+}
+.footer-social-icon {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  transition: border-color var(--transition-fast);
+}
+.footer-social-icon:hover { border-color: var(--gold); }
+.footer-col-title {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 24px;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-links a {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  letter-spacing: 0.02em;
+}
+.footer-links a:hover { color: var(--off-white); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-soft);
+}
+.footer-copy {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.footer-legal-links {
+  display: flex;
+  gap: 28px;
+}
+.footer-legal-links a {
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: color var(--transition-fast);
+}
+.footer-legal-links a:hover { color: var(--gold); }
+.footer-atelier-mark {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+}
+
+/* PAGE NAVIGATION (tabs at top for demo) */
+.demo-nav {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(14,13,11,0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  display: flex;
+  gap: 2px;
+  z-index: 2000;
+  padding: 4px;
+}
+.demo-tab {
+  padding: 10px 22px;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: none;
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  transition: all var(--transition-fast);
+}
+.demo-tab:hover { color: var(--off-white); }
+.demo-tab.active { background: rgba(201,168,76,0.1); color: var(--gold); }
+
+/* PAGE SECTIONS */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-12px) rotate(1deg); }
+  75% { transform: translateY(8px) rotate(-1deg); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.15); }
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* JOURNAL */
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.journal-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--stone);
+  cursor: none;
+}
+.journal-card-img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+}
+.journal-card-img-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 800ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.journal-card:hover .journal-card-img-inner { transform: scale(1.04); }
+.journal-card-body { padding: 32px; }
+.journal-tag {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 12px;
+}
+.journal-card-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+.journal-date { font-size: 11px; color: var(--muted); }
+
+/* ABOUT PAGE */
+.about-hero {
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--stone);
+}
+.about-content { max-width: 1040px; margin: 0 auto; padding: 0 60px; }
+.about-story { max-width: 680px; margin: 0 auto; }
+.about-story p {
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.8;
+  color: var(--off-white);
+  margin-bottom: 28px;
+  font-weight: 300;
+}
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: var(--stone);
+}
+.about-stat {
+  padding: 60px 40px;
+  text-align: center;
+  background: var(--black);
+}
+.about-stat-num {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 300;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.about-stat-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8,8,7,0.9);
+  backdrop-filter: blur(8px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: var(--deep);
+  border: 1px solid var(--border);
+  padding: 56px;
+  max-width: 560px;
+  width: 90%;
+  position: relative;
+  transform: translateY(20px);
+  transition: transform 400ms ease;
+}
+.modal-overlay.open .modal-box { transform: translateY(0); }
+.modal-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 24px;
+  cursor: none;
+  transition: color var(--transition-fast);
+  line-height: 1;
+  font-weight: 200;
+}
+.modal-close:hover { color: var(--gold); }
+.modal-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+.modal-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+/* Notification */
+.notification {
+  position: fixed;
+  bottom: 100px;
+  right: 32px;
+  background: var(--stone);
+  border: 1px solid var(--border);
+  padding: 16px 24px;
+  z-index: 5000;
+  max-width: 320px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 400ms ease;
+  pointer-events: none;
+}
+.notification.show { opacity: 1; transform: translateY(0); }
+.notif-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 4px;
+}
+.notif-text { font-size: 13px; color: var(--off-white); }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">
+  <span class="notif-eyebrow">Commission Confirmed</span>
+  <p class="notif-text">Your commission has been added. A private manager will be in touch within 24 hours.</p>
+</div>
+
+<!-- CONSULTATION MODAL -->
+<div class="modal-overlay" id="consultModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <span class="section-eyebrow">Private Enquiry</span>
+    <h3 class="modal-title">Request a Consultation</h3>
+    <p class="modal-sub">Our private client advisors respond within 4 hours, discreetly and without obligation.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="form-field">
+        <span class="form-label">Your Name</span>
+        <input class="form-input" type="text" placeholder="Full name">
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <span class="form-label">Email</span>
+          <input class="form-input" type="email" placeholder="Your email">
+        </div>
+        <div class="form-field">
+          <span class="form-label">WhatsApp / Phone</span>
+          <input class="form-input" type="tel" placeholder="+971 ...">
+        </div>
+      </div>
+      <div class="form-field">
+        <span class="form-label">Piece of Interest</span>
+        <input class="form-input" type="text" placeholder="Describe what you have in mind...">
+      </div>
+      <button class="btn-gold" style="margin-top:8px;" onclick="closeModal();showNotification()">
+        <span>Send Enquiry</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <div style="width:140px;">
+    <div class="nav-currency">
+      <span class="active">AED</span>
+      <span>USD</span>
+      <span>GBP</span>
+    </div>
+  </div>
+  <a href="#" class="nav-logo" onclick="showPage('home')">
+    MIDAS
+    <span class="sub">ATELIER</span>
+  </a>
+  <div style="display:flex;align-items:center;gap:32px;width:140px;justify-content:flex-end;">
+    <button class="nav-util-btn" onclick="openModal()">Enquire</button>
+    <button class="nav-util-btn" style="font-size:16px;line-height:1;" onclick="openModal()">♡</button>
+  </div>
+</nav>
+
+<!-- PAGE TABS NAV -->
+<div class="demo-nav">
+  <button class="demo-tab active" onclick="showPage('home')">Home</button>
+  <button class="demo-tab" onclick="showPage('collection')">Collection</button>
+  <button class="demo-tab" onclick="showPage('product')">Product</button>
+  <button class="demo-tab" onclick="showPage('commission')">Commission</button>
+  <button class="demo-tab" onclick="showPage('checkout')">Checkout</button>
+  <button class="demo-tab" onclick="showPage('about')">Atelier</button>
+</div>
+
+<!-- =================== HOME PAGE =================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="full">
+    <div class="hero">
+      <div class="hero-bg">
+        <div class="hero-gradient"></div>
+        <!-- Decorative gold rings -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.06;" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <circle cx="720" cy="450" r="300" fill="none" stroke="#C9A84C" stroke-width="0.5"/>
+          <circle cx="720" cy="450" r="420" fill="none" stroke="#C9A84C" stroke-width="0.3"/>
+          <circle cx="720" cy="450" r="540" fill="none" stroke="#C9A84C" stroke-width="0.2"/>
+        </svg>
+      </div>
+
+      <!-- Hero Gold Object -->
+      <div class="hero-object" style="right:6%;top:50%;transform:translateY(-50%);">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- iPhone gold silhouette -->
+          <defs>
+            <radialGradient id="goldGrad" cx="35%" cy="25%" r="70%">
+              <stop offset="0%" stop-color="#F0D97A" stop-opacity="0.9"/>
+              <stop offset="40%" stop-color="#C9A84C" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#5C3D0A" stop-opacity="0.6"/>
+            </radialGradient>
+            <radialGradient id="screenGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#1A1612" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#0A0806" stop-opacity="1"/>
+            </radialGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Phone body -->
+          <rect x="100" y="40" width="200" height="320" rx="30" fill="url(#goldGrad)" filter="url(#glow)"/>
+          <!-- Screen bezel -->
+          <rect x="112" y="72" width="176" height="258" rx="10" fill="url(#screenGrad)"/>
+          <!-- Camera island -->
+          <rect x="128" y="52" width="72" height="60" rx="12" fill="#8A6E2C" opacity="0.7"/>
+          <circle cx="154" cy="67" r="10" fill="#1A1612"/>
+          <circle cx="154" cy="67" r="6" fill="#0A0806"/>
+          <circle cx="154" cy="67" r="3" fill="#2A2420" opacity="0.6"/>
+          <circle cx="180" cy="67" r="10" fill="#1A1612"/>
+          <circle cx="180" cy="67" r="6" fill="#0A0806"/>
+          <circle cx="196" cy="95" r="6" fill="#1A1612"/>
+          <!-- Side button -->
+          <rect x="298" y="120" width="8" height="60" rx="4" fill="#B8922C" opacity="0.8"/>
+          <!-- Volume buttons -->
+          <rect x="94" y="110" width="8" height="40" rx="4" fill="#B8922C" opacity="0.8"/>
+          <rect x="94" y="160" width="8" height="30" rx="4" fill="#B8922C" opacity="0.8"/>
+          <!-- Gold rim highlight -->
+          <rect x="100" y="40" width="200" height="320" rx="30" fill="none" stroke="#E8D5A3" stroke-width="1" opacity="0.3"/>
+          <!-- Gold glow dots -->
+          <circle cx="200" cy="200" r="60" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+          <circle cx="340" cy="100" r="3" fill="#C9A84C" opacity="0.6"/>
+          <circle cx="80" cy="300" r="2" fill="#C9A84C" opacity="0.4"/>
+          <circle cx="360" cy="340" r="4" fill="#C9A84C" opacity="0.3"/>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">Dubai Atelier — Est. 2019</p>
+        <h1 class="hero-title">Gold.<br><em>Reimagined.</em></h1>
+        <p class="hero-sub">Singular objects for those who require nothing less than permanence.</p>
+        <div class="hero-cta">
+          <a href="#" class="btn-ghost" onclick="showPage('collection')"><span>Explore the Collection</span></a>
+        </div>
+      </div>
+
+      <div class="hero-scroll">
+        <span>Discover</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS STRIP -->
+  <section class="full">
+    <div class="credentials-strip">
+      <div class="credential-item">
+        <span class="credential-value">24K</span>
+        <span class="credential-label">Gold Purity<br>99.9% Fine</span>
+      </div>
+      <div class="credential-item">
+        <span class="credential-value">47</span>
+        <span class="credential-label">Countries<br>Delivered</span>
+      </div>
+      <div class="credential-item">
+        <span class="credential-value">∞</span>
+        <span class="credential-label">Authenticity<br>Guarantee</span>
+      </div>
+      <div class="credential-item">
+        <span class="credential-value">1</span>
+        <span class="credential-label">Artisan Per<br>Commission</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT PILLARS -->
+  <section class="full">
+    <div style="padding:80px 60px 24px;">
+      <span class="section-eyebrow">The Collections</span>
+      <div class="section-split">
+        <h2>Three Objects.<br>One Standard.</h2>
+        <p>Each category represents a distinct expression of the MIDAS philosophy — that technology, when transformed by mastery of material, becomes something else entirely.</p>
+      </div>
+    </div>
+    <div class="pillars">
+      <!-- Pillar 1: Handsets -->
+      <div class="pillar-card" onclick="showPage('collection')">
+        <div class="pillar-visual">
+          <svg viewBox="0 0 400 500" style="width:55%;opacity:0.85;" fill="none">
+            <defs>
+              <radialGradient id="pg1" cx="30%" cy="20%" r="80%">
+                <stop offset="0%" stop-color="#F0D97A"/>
+                <stop offset="60%" stop-color="#C9A84C"/>
+                <stop offset="100%" stop-color="#5C3D0A"/>
+              </radialGradient>
+            </defs>
+            <rect x="75" y="30" width="250" height="440" rx="38" fill="url(#pg1)"/>
+            <rect x="91" y="80" width="218" height="330" rx="12" fill="#0A0806"/>
+            <rect x="130" y="44" width="90" height="68" rx="14" fill="#8A6E2C" opacity="0.7"/>
+            <circle cx="158" cy="60" r="11" fill="#1A1612"/>
+            <circle cx="206" cy="60" r="11" fill="#1A1612"/>
+            <rect x="312" y="140" width="10" height="70" rx="5" fill="#B8922C" opacity="0.8"/>
+            <rect x="78" y="130" width="10" height="50" rx="5" fill="#B8922C" opacity="0.8"/>
+            <rect x="75" y="30" width="250" height="440" rx="38" fill="none" stroke="#E8D5A3" stroke-width="1.5" opacity="0.2"/>
+          </svg>
+        </div>
+        <div class="pillar-info">
+          <span class="pillar-cat">Category I</span>
+          <span class="pillar-name">Gold Handsets</span>
+          <span class="pillar-from">From 8,500 AED</span>
+        </div>
+        <div class="pillar-arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="#C9A84C" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Pillar 2: Timepieces -->
+      <div class="pillar-card" onclick="showPage('collection')">
+        <div class="pillar-visual">
+          <svg viewBox="0 0 400 500" style="width:55%;opacity:0.85;" fill="none">
+            <defs>
+              <radialGradient id="pg2" cx="30%" cy="20%" r="80%">
+                <stop offset="0%" stop-color="#F0D97A"/>
+                <stop offset="60%" stop-color="#C9A84C"/>
+                <stop offset="100%" stop-color="#5C3D0A"/>
+              </radialGradient>
+            </defs>
+            <!-- Watch case -->
+            <rect x="100" y="140" width="200" height="220" rx="48" fill="url(#pg2)"/>
+            <!-- Band top -->
+            <rect x="140" y="30" width="120" height="120" rx="16" fill="#B8922C" opacity="0.7"/>
+            <!-- Band bottom -->
+            <rect x="140" y="350" width="120" height="120" rx="16" fill="#B8922C" opacity="0.7"/>
+            <!-- Screen -->
+            <rect x="116" y="158" width="168" height="186" rx="36" fill="#0A0806"/>
+            <!-- Time display -->
+            <text x="200" y="240" text-anchor="middle" font-size="40" fill="#C9A84C" font-weight="100" font-family="serif">10:10</text>
+            <text x="200" y="268" text-anchor="middle" font-size="12" fill="#6B6560" font-family="sans-serif" letter-spacing="3">TUESDAY</text>
+            <!-- Crown -->
+            <rect x="300" y="215" width="14" height="70" rx="7" fill="#C9A84C" opacity="0.9"/>
+            <!-- Rim -->
+            <rect x="100" y="140" width="200" height="220" rx="48" fill="none" stroke="#E8D5A3" stroke-width="1.5" opacity="0.25"/>
+          </svg>
+        </div>
+        <div class="pillar-info">
+          <span class="pillar-cat">Category II</span>
+          <span class="pillar-name">Timepieces</span>
+          <span class="pillar-from">From 12,000 AED</span>
+        </div>
+        <div class="pillar-arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="#C9A84C" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Pillar 3: Commissions -->
+      <div class="pillar-card" onclick="showPage('commission')">
+        <div class="pillar-visual">
+          <svg viewBox="0 0 400 500" style="width:65%;opacity:0.85;" fill="none">
+            <defs>
+              <radialGradient id="pg3" cx="35%" cy="25%" r="70%">
+                <stop offset="0%" stop-color="#F0D97A"/>
+                <stop offset="60%" stop-color="#C9A84C"/>
+                <stop offset="100%" stop-color="#4A2E06"/>
+              </radialGradient>
+              <linearGradient id="boxLid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D4B86A"/>
+                <stop offset="100%" stop-color="#8A6022"/>
+              </linearGradient>
+            </defs>
+            <!-- Gift box lid -->
+            <rect x="80" y="110" width="240" height="70" rx="8" fill="url(#boxLid)"/>
+            <!-- Gift box body -->
+            <rect x="70" y="175" width="260" height="190" rx="8" fill="url(#pg3)"/>
+            <!-- Ribbon vertical -->
+            <rect x="190" y="175" width="20" height="190" fill="#8A6022" opacity="0.5"/>
+            <!-- Ribbon horizontal on lid -->
+            <rect x="80" y="140" width="240" height="14" fill="#8A6022" opacity="0.5"/>
+            <!-- Ribbon cross on lid -->
+            <rect x="190" y="110" width="20" height="70" fill="#8A6022" opacity="0.5"/>
+            <!-- Bow -->
+            <ellipse cx="164" cy="115" rx="28" ry="16" fill="#C9A84C" opacity="0.9" transform="rotate(-20,164,115)"/>
+            <ellipse cx="236" cy="115" rx="28" ry="16" fill="#C9A84C" opacity="0.9" transform="rotate(20,236,115)"/>
+            <circle cx="200" cy="115" r="14" fill="#E8D5A3"/>
+            <!-- Monogram on box -->
+            <text x="200" y="280" text-anchor="middle" font-size="32" fill="#8A6022" font-family="serif" font-style="italic" opacity="0.5">MA</text>
+            <!-- Stars/dots -->
+            <circle cx="130" cy="220" r="2" fill="#E8D5A3" opacity="0.4"/>
+            <circle cx="280" cy="320" r="2" fill="#E8D5A3" opacity="0.4"/>
+            <circle cx="310" cy="200" r="1.5" fill="#E8D5A3" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="pillar-info">
+          <span class="pillar-cat">Category III</span>
+          <span class="pillar-name">Bespoke Commissions</span>
+          <span class="pillar-from">Price on Application</span>
+        </div>
+        <div class="pillar-arrow">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="#C9A84C" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section style="background:var(--stone);padding:100px 60px;">
+    <div style="max-width:1440px;margin:0 auto;">
+      <span class="section-eyebrow center" style="display:block;margin-bottom:56px;">Entrusted By</span>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">Not a product. A possession that announces something about who you are without requiring you to say it.</p>
+          <span class="testimonial-attr">Managing Director — Private Equity, London</span>
+        </div>
+        <div class="testimonial">
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">I commissioned three pieces last year. The discretion and the quality are unlike anything else available at this level.</p>
+          <span class="testimonial-attr">Founder — Technology, Abu Dhabi</span>
+        </div>
+        <div class="testimonial">
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">We have gifted MIDAS commissions to twelve of our senior leadership team. The response has been unanimous.</p>
+          <span class="testimonial-attr">Chief Executive — Family Office, Geneva</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITED EDITION -->
+  <section class="full">
+    <div class="limited-section">
+      <div class="limited-visual">
+        <svg viewBox="0 0 500 600" style="width:70%;max-width:340px;" fill="none">
+          <defs>
+            <radialGradient id="roseGold" cx="28%" cy="18%" r="75%">
+              <stop offset="0%" stop-color="#F7D4B0"/>
+              <stop offset="50%" stop-color="#D4855A"/>
+              <stop offset="100%" stop-color="#4A1E08"/>
+            </radialGradient>
+            <radialGradient id="blackDiamond" cx="50%" cy="30%" r="50%">
+              <stop offset="0%" stop-color="#3D3D3D"/>
+              <stop offset="100%" stop-color="#080808"/>
+            </radialGradient>
+          </defs>
+          <rect x="75" y="30" width="250" height="440" rx="38" fill="url(#roseGold)"/>
+          <rect x="91" y="80" width="218" height="330" rx="12" fill="#0A0806"/>
+          <rect x="130" y="44" width="90" height="68" rx="14" fill="#5C2A10" opacity="0.9"/>
+          <circle cx="158" cy="60" r="11" fill="#1A1612"/>
+          <circle cx="206" cy="60" r="11" fill="#1A1612"/>
+          <!-- Diamond studs around camera -->
+          <circle cx="142" cy="50" r="3" fill="url(#blackDiamond)" opacity="0.8"/>
+          <circle cx="170" cy="44" r="2.5" fill="url(#blackDiamond)" opacity="0.8"/>
+          <circle cx="196" cy="50" r="3" fill="url(#blackDiamond)" opacity="0.8"/>
+          <circle cx="214" cy="60" r="2.5" fill="url(#blackDiamond)" opacity="0.8"/>
+          <rect x="312" y="140" width="10" height="70" rx="5" fill="#B8622C" opacity="0.8"/>
+          <rect x="78" y="130" width="10" height="50" rx="5" fill="#B8622C" opacity="0.8"/>
+          <!-- Diamond border -->
+          <rect x="75" y="30" width="250" height="440" rx="38" fill="none" stroke="#F7D4B0" stroke-width="1.5" opacity="0.4"/>
+          <!-- Edition mark -->
+          <text x="200" y="510" text-anchor="middle" font-size="11" fill="#D4855A" font-family="serif" letter-spacing="4" opacity="0.7">#05 / 08</text>
+        </svg>
+      </div>
+      <div class="limited-info">
+        <div class="edition-number">
+          <span>Rose Noir Edition</span>
+          <div class="edition-dots">
+            <div class="edition-dot sold"></div>
+            <div class="edition-dot sold"></div>
+            <div class="edition-dot sold"></div>
+            <div class="edition-dot sold"></div>
+            <div class="edition-dot available"></div>
+            <div class="edition-dot available"></div>
+            <div class="edition-dot available"></div>
+            <div class="edition-dot available"></div>
+          </div>
+        </div>
+        <h2 class="remain-count">Four<br>Remain.</h2>
+        <span class="remain-label">Of the original eight</span>
+        <p style="font-size:15px;line-height:1.9;color:var(--muted);max-width:380px;margin-bottom:40px;">The Rose Noir is an 18K solid gold commission set with 47 black VVS1 diamonds along the camera island and frame. When the eighth is placed, this edition closes permanently.</p>
+        <div style="margin-bottom:16px;">
+          <span style="font-family:var(--serif);font-size:42px;color:var(--gold-light);">220,000</span>
+          <span style="font-size:14px;color:var(--muted);margin-left:8px;">AED</span>
+        </div>
+        <div style="display:flex;gap:12px;">
+          <a href="#" class="btn-gold" onclick="showPage('product')"><span>Commission Yours</span></a>
+          <a href="#" class="btn-ghost" onclick="openModal()"><span>Enquire Privately</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section style="padding:100px 60px;">
+    <div style="max-width:1440px;margin:0 auto;">
+      <span class="section-eyebrow">The Process</span>
+      <h2 style="margin-bottom:64px;max-width:400px;">How We<br>Build.</h2>
+      <div class="process-grid">
+        <div class="process-card">
+          <span class="process-num">01</span>
+          <span class="process-title">Acquisition</span>
+          <p class="process-desc">We source your device directly from the manufacturer, sealed and unopened. Every commission begins with an untouched foundation.</p>
+        </div>
+        <div class="process-card">
+          <span class="process-num">02</span>
+          <span class="process-title">Preparation</span>
+          <p class="process-desc">Our artisans disassemble the chassis to its components. Surface preparation takes up to 48 hours before any gold is applied.</p>
+        </div>
+        <div class="process-card">
+          <span class="process-num">03</span>
+          <span class="process-title">Transformation</span>
+          <p class="process-desc">Electrolytic gold deposition at precisely 127 microns. Temperature and current monitored throughout. This process takes 72 hours per piece.</p>
+        </div>
+        <div class="process-card">
+          <span class="process-num">04</span>
+          <span class="process-title">Certification</span>
+          <p class="process-desc">Final QC inspection under 40× magnification. Certification document prepared. Commission photographed and registered in our permanent archive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="gold-line" style="margin:0 60px;">
+
+  <!-- JOURNAL -->
+  <section style="padding:80px 60px 120px;">
+    <div style="max-width:1440px;margin:0 auto;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:48px;">
+        <div>
+          <span class="section-eyebrow">From the Atelier</span>
+          <h2>Journal.</h2>
+        </div>
+        <a href="#" style="font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:4px;">All Articles</a>
+      </div>
+      <div class="journal-grid">
+        <div class="journal-card">
+          <div class="journal-card-img">
+            <div class="journal-card-img-inner" style="background:linear-gradient(135deg,#1A1510,#0E0B08);">
+              <svg viewBox="0 0 400 240" style="width:80%;opacity:0.7;" fill="none">
+                <rect x="100" y="40" width="200" height="160" rx="12" fill="#2A2218"/>
+                <path d="M100 100 Q150 60 200 80 Q250 100 300 70" stroke="#C9A84C" stroke-width="1.5" fill="none" opacity="0.5"/>
+                <circle cx="200" cy="120" r="30" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+              </svg>
+            </div>
+          </div>
+          <div class="journal-card-body">
+            <span class="journal-tag">Craft</span>
+            <h3 class="journal-card-title">Why 127 Microns Is Not a Number — It Is a Standard</h3>
+            <span class="journal-date">March 2025</span>
+          </div>
+        </div>
+        <div class="journal-card">
+          <div class="journal-card-img">
+            <div class="journal-card-img-inner" style="background:linear-gradient(135deg,#0E1018,#0A0C14);">
+              <svg viewBox="0 0 400 240" style="width:80%;opacity:0.7;" fill="none">
+                <circle cx="200" cy="120" r="80" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/>
+                <circle cx="200" cy="120" r="50" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
+                <text x="200" y="128" text-anchor="middle" font-size="28" fill="#C9A84C" font-family="serif" opacity="0.6">♦</text>
+              </svg>
+            </div>
+          </div>
+          <div class="journal-card-body">
+            <span class="journal-tag">Material</span>
+            <h3 class="journal-card-title">The Anatomy of a VVS1 Diamond and Why It Belongs Here</h3>
+            <span class="journal-date">February 2025</span>
+          </div>
+        </div>
+        <div class="journal-card">
+          <div class="journal-card-img">
+            <div class="journal-card-img-inner" style="background:linear-gradient(135deg,#141008,#0E0C06);">
+              <svg viewBox="0 0 400 240" style="width:80%;opacity:0.7;" fill="none">
+                <rect x="140" y="60" width="120" height="130" rx="8" fill="#1A1612"/>
+                <rect x="150" y="50" width="100" height="28" rx="4" fill="#C9A84C" opacity="0.2"/>
+                <path d="M155 100h90M155 115h70M155 130h80M155 145h60" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+                <path d="M155 170h30" stroke="#C9A84C" stroke-width="1.5" opacity="0.6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="journal-card-body">
+            <span class="journal-tag">Commission</span>
+            <h3 class="journal-card-title">Commissioning a Corporate Gift: A Guide for Those Who Understand Gift-Giving</h3>
+            <span class="journal-date">January 2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== COLLECTION PAGE =================== -->
+<div class="page" id="page-collection">
+  <div style="padding-top:120px;">
+    <div style="padding:80px 60px 48px;max-width:1440px;margin:0 auto;">
+      <span class="section-eyebrow">All Collections</span>
+      <div class="section-split">
+        <h2>The<br>Collection.</h2>
+        <p style="font-size:15px;">Every piece in the MIDAS Atelier collection is available for immediate commission or private enquiry. Delivery in 21–28 days, fully insured.</p>
+      </div>
+    </div>
+    <!-- Filter Bar -->
+    <div style="padding:0 60px 48px;border-bottom:1px solid var(--border);max-width:1440px;margin:0 auto;display:flex;gap:4px;">
+      <button class="variant-pill active" style="cursor:none;">All Pieces</button>
+      <button class="variant-pill" style="cursor:none;">Gold Handsets</button>
+      <button class="variant-pill" style="cursor:none;">Timepieces</button>
+      <button class="variant-pill" style="cursor:none;">Commissions</button>
+      <button class="variant-pill" style="cursor:none;margin-left:auto;">24K Plated</button>
+      <button class="variant-pill" style="cursor:none;">Diamond Edition</button>
+      <button class="variant-pill" style="cursor:none;">Solid Gold</button>
+    </div>
+    <!-- Product Grid -->
+    <div style="padding:2px 60px 120px;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px;">
+      <!-- Product Cards -->
+      <div style="background:var(--stone);cursor:none;" onclick="showPage('product')">
+        <div style="aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:var(--black);overflow:hidden;" class="pillar-visual">
+          <svg viewBox="0 0 300 380" style="width:55%;opacity:0.9;" fill="none">
+            <defs><radialGradient id="c1" cx="30%" cy="20%" r="80%"><stop offset="0%" stop-color="#F0D97A"/><stop offset="60%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#5C3D0A"/></radialGradient></defs>
+            <rect x="50" y="20" width="200" height="340" rx="30" fill="url(#c1)"/>
+            <rect x="64" y="58" width="172" height="264" rx="10" fill="#0A0806"/>
+            <rect x="88" y="30" width="72" height="52" rx="12" fill="#8A6E2C" opacity="0.7"/>
+            <circle cx="108" cy="42" r="9" fill="#1A1612"/>
+            <circle cx="136" cy="42" r="9" fill="#1A1612"/>
+            <rect x="248" y="110" width="8" height="54" rx="4" fill="#B8922C" opacity="0.8"/>
+            <rect x="44" y="100" width="8" height="40" rx="4" fill="#B8922C" opacity="0.8"/>
+          </svg>
+        </div>
+        <div style="padding:28px 32px 32px;">
+          <span style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;">iPhone 17 Pro Max</span>
+          <h3 style="font-family:var(--serif);font-size:22px;font-weight:300;margin-bottom:4px;color:var(--white);">The Sovereign</h3>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:20px;">24K Gold Plated, Mirror Finish</p>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-family:var(--serif);font-size:22px;color:var(--gold);">68,000 <span style="font-size:12px;color:var(--muted);">AED</span></span>
+            <span style="font-size:10px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;">Commission →</span>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--stone);cursor:none;" onclick="showPage('product')">
+        <div style="aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:var(--black);">
+          <svg viewBox="0 0 300 380" style="width:60%;opacity:0.9;" fill="none">
+            <defs><radialGradient id="c2" cx="28%" cy="18%" r="75%"><stop offset="0%" stop-color="#F7D4B0"/><stop offset="50%" stop-color="#D4855A"/><stop offset="100%" stop-color="#4A1E08"/></radialGradient></defs>
+            <rect x="85" y="110" width="155" height="170" rx="38" fill="url(#c2)"/>
+            <rect x="108" y="80" width="110" height="90" rx="14" fill="#5C2A10" opacity="0.7"/>
+            <rect x="108" y="230" width="110" height="90" rx="14" fill="#5C2A10" opacity="0.7"/>
+            <rect x="98" y="124" width="135" height="146" rx="30" fill="#0A0806"/>
+            <text x="163" y="200" text-anchor="middle" font-size="28" fill="#D4855A" font-weight="100" font-family="serif">10:10</text>
+            <rect x="240" y="168" width="12" height="56" rx="6" fill="#C9A84C" opacity="0.9"/>
+          </svg>
+        </div>
+        <div style="padding:28px 32px 32px;">
+          <span style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;">Apple Watch Ultra 3</span>
+          <h3 style="font-family:var(--serif);font-size:22px;font-weight:300;margin-bottom:4px;color:var(--white);">The Meridian</h3>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:20px;">Rose Gold Plated, Satin Finish</p>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-family:var(--serif);font-size:22px;color:var(--gold);">48,000 <span style="font-size:12px;color:var(--muted);">AED</span></span>
+            <span style="font-size:10px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;">Commission →</span>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--stone);cursor:none;position:relative;" onclick="showPage('product')">
+        <div style="position:absolute;top:20px;right:20px;z-index:2;background:rgba(201,168,76,0.08);border:1px solid var(--gold);padding:4px 12px;font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);">Only 4 Remain</div>
+        <div style="aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:var(--black);">
+          <svg viewBox="0 0 300 380" style="width:55%;opacity:0.9;" fill="none">
+            <defs><radialGradient id="c3" cx="30%" cy="20%" r="80%"><stop offset="0%" stop-color="#F7D4B0"/><stop offset="50%" stop-color="#D4855A"/><stop offset="100%" stop-color="#4A1E08"/></radialGradient></defs>
+            <rect x="50" y="20" width="200" height="340" rx="30" fill="url(#c3)"/>
+            <rect x="64" y="58" width="172" height="264" rx="10" fill="#0A0806"/>
+            <rect x="88" y="30" width="72" height="52" rx="12" fill="#5C2A10" opacity="0.9"/>
+            <circle cx="108" cy="42" r="9" fill="#1A1612"/>
+            <circle cx="136" cy="42" r="9" fill="#1A1612"/>
+            <circle cx="96" cy="34" r="3" fill="#3D3D3D"/>
+            <circle cx="112" cy="30" r="2.5" fill="#3D3D3D"/>
+            <circle cx="128" cy="30" r="2.5" fill="#3D3D3D"/>
+            <circle cx="144" cy="34" r="3" fill="#3D3D3D"/>
+          </svg>
+        </div>
+        <div style="padding:28px 32px 32px;">
+          <span style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;">iPhone 17 Pro Max — Limited</span>
+          <h3 style="font-family:var(--serif);font-size:22px;font-weight:300;margin-bottom:4px;color:var(--white);">Rose Noir Edition</h3>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:20px;">18K Solid Gold, 47 VVS1 Black Diamonds</p>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-family:var(--serif);font-size:22px;color:var(--gold);">220,000 <span style="font-size:12px;color:var(--muted);">AED</span></span>
+            <span style="font-size:10px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;">Commission →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== PRODUCT PAGE =================== -->
+<div class="page" id="page-product">
+  <div style="padding-top:80px;">
+    <div class="product-page">
+      <!-- Gallery -->
+      <div style="background:var(--black);">
+        <div style="height:calc(100vh - 80px);display:flex;flex-direction:column;">
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative;">
+            <svg id="productMainView" viewBox="0 0 500 600" style="width:55%;max-width:280px;transition:opacity 400ms ease;" fill="none">
+              <defs>
+                <radialGradient id="mainGold" cx="28%" cy="18%" r="80%">
+                  <stop offset="0%" stop-color="#F0D97A"/>
+                  <stop offset="55%" stop-color="#C9A84C"/>
+                  <stop offset="100%" stop-color="#4A2E06"/>
+                </radialGradient>
+              </defs>
+              <rect x="75" y="30" width="250" height="440" rx="38" fill="url(#mainGold)"/>
+              <rect x="91" y="80" width="218" height="330" rx="12" fill="#0A0806"/>
+              <rect x="130" y="44" width="90" height="68" rx="14" fill="#8A6E2C" opacity="0.7"/>
+              <circle cx="158" cy="60" r="11" fill="#1A1612"/>
+              <circle cx="158" cy="60" r="6.5" fill="#0A0806"/>
+              <circle cx="158" cy="60" r="3" fill="#1E1A14" opacity="0.8"/>
+              <circle cx="206" cy="60" r="11" fill="#1A1612"/>
+              <circle cx="206" cy="60" r="6.5" fill="#0A0806"/>
+              <circle cx="222" cy="88" r="6" fill="#1A1612"/>
+              <rect x="312" y="140" width="10" height="70" rx="5" fill="#B8922C" opacity="0.8"/>
+              <rect x="78" y="130" width="10" height="50" rx="5" fill="#B8922C" opacity="0.8"/>
+              <rect x="78" y="190" width="10" height="35" rx="5" fill="#B8922C" opacity="0.8"/>
+              <rect x="75" y="30" width="250" height="440" rx="38" fill="none" stroke="#E8D5A3" stroke-width="1.5" opacity="0.15"/>
+              <!-- Screen reflection -->
+              <rect x="95" y="84" width="100" height="8" rx="4" fill="white" opacity="0.04"/>
+            </svg>
+            <!-- View label -->
+            <div style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--muted);" id="viewLabel">Front View</div>
+          </div>
+          <!-- Thumbnails -->
+          <div style="display:flex;height:80px;border-top:1px solid var(--border-soft);">
+            <div class="product-thumb active" onclick="setView('front','Front View')">
+              <svg viewBox="0 0 60 80" style="width:30px;" fill="none"><rect x="10" y="5" width="40" height="70" rx="7" fill="#C9A84C" opacity="0.5"/><rect x="14" y="14" width="32" height="52" rx="2" fill="#0A0806" opacity="0.8"/></svg>
+            </div>
+            <div class="product-thumb" onclick="setView('back','Rear View')">
+              <svg viewBox="0 0 60 80" style="width:30px;" fill="none"><rect x="10" y="5" width="40" height="70" rx="7" fill="#C9A84C" opacity="0.5"/><rect x="16" y="10" width="22" height="16" rx="4" fill="#8A6E2C" opacity="0.7"/></svg>
+            </div>
+            <div class="product-thumb" onclick="setView('detail','Camera Detail')">
+              <svg viewBox="0 0 60 60" style="width:30px;" fill="none"><circle cx="30" cy="30" r="18" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.5"/><circle cx="30" cy="30" r="10" fill="#0A0806" opacity="0.8"/><circle cx="30" cy="30" r="5" fill="#C9A84C" opacity="0.3"/></svg>
+            </div>
+            <div class="product-thumb" onclick="setView('box','Packaging')">
+              <svg viewBox="0 0 60 60" style="width:30px;" fill="none"><rect x="8" y="18" width="44" height="34" rx="4" fill="#C9A84C" opacity="0.3"/><rect x="8" y="10" width="44" height="12" rx="4" fill="#C9A84C" opacity="0.5"/></svg>
+            </div>
+            <div class="product-thumb" onclick="setView('cert','Certificate')">
+              <svg viewBox="0 0 60 60" style="width:30px;" fill="none"><rect x="12" y="8" width="36" height="46" rx="3" fill="#1A1612"/><path d="M18 20h24M18 28h18M18 36h20" stroke="#C9A84C" stroke-width="1" opacity="0.5"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        <span class="product-category-tag">Gold Handset / iPhone 17 Pro Max</span>
+        <h1 class="product-title">The Sovereign</h1>
+        <p class="product-subtitle">24K Gold Plated / Mirror Finish</p>
+        <div class="product-price">68,000 <span style="font-size:18px;color:var(--muted);">AED</span></div>
+        <p class="product-price-note">Price includes certification, white-glove packaging & insured global delivery</p>
+
+        <!-- Material Selector -->
+        <div class="variant-group">
+          <span class="variant-label">Material</span>
+          <div class="swatch-row">
+            <div class="material-swatch swatch-gold active" title="24K Yellow Gold" onclick="selectSwatch(this,'68,000')"><div class="swatch-inner"></div></div>
+            <div class="material-swatch swatch-rose" title="24K Rose Gold" onclick="selectSwatch(this,'72,000')"><div class="swatch-inner"></div></div>
+            <div class="material-swatch swatch-platinum" title="Platinum" onclick="selectSwatch(this,'78,000')"><div class="swatch-inner"></div></div>
+            <div class="material-swatch swatch-black" title="Black Gold (PVD)" onclick="selectSwatch(this,'82,000')"><div class="swatch-inner"></div></div>
+          </div>
+        </div>
+
+        <!-- Finish Selector -->
+        <div class="variant-group">
+          <span class="variant-label">Finish</span>
+          <div class="variant-pills">
+            <button class="variant-pill active" onclick="selectPill(this)">Mirror</button>
+            <button class="variant-pill" onclick="selectPill(this)">Satin</button>
+            <button class="variant-pill" onclick="selectPill(this)">Matte</button>
+            <button class="variant-pill" onclick="selectPill(this)">Brushed</button>
+          </div>
+        </div>
+
+        <!-- Storage -->
+        <div class="variant-group">
+          <span class="variant-label">Storage</span>
+          <div class="variant-pills">
+            <button class="variant-pill" onclick="selectPill(this)">256 GB</button>
+            <button class="variant-pill active" onclick="selectPill(this)">512 GB</button>
+            <button class="variant-pill" onclick="selectPill(this)">1 TB</button>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="product-cta">
+          <button class="btn-commission" onclick="showPage('commission')">Begin Commission</button>
+          <button class="btn-consult" onclick="openModal()">Request Private Consultation</button>
+          <p class="delivery-note">Delivery in 21–28 days · Fully insured transit · Worldwide</p>
+        </div>
+
+        <!-- Specs Accordion -->
+        <div class="specs-accordion">
+          <div class="spec-item open">
+            <button class="spec-header" onclick="toggleSpec(this)">
+              Materials & Specifications
+              <span class="spec-icon"></span>
+            </button>
+            <div class="spec-body">
+              <div class="spec-row"><span class="spec-key">Gold Purity</span><span class="spec-val">99.9% Fine (24K)</span></div>
+              <div class="spec-row"><span class="spec-key">Plating Thickness</span><span class="spec-val">127 microns</span></div>
+              <div class="spec-row"><span class="spec-key">Base Device</span><span class="spec-val">iPhone 17 Pro Max</span></div>
+              <div class="spec-row"><span class="spec-key">Display</span><span class="spec-val">6.9" OLED ProMotion</span></div>
+              <div class="spec-row"><span class="spec-key">Process</span><span class="spec-val">Electrolytic deposition</span></div>
+              <div class="spec-row"><span class="spec-key">Finish</span><span class="spec-val">Mirror polish</span></div>
+              <div class="spec-row"><span class="spec-key">Weight</span><span class="spec-val">261g (approx.)</span></div>
+            </div>
+          </div>
+          <div class="spec-item">
+            <button class="spec-header" onclick="toggleSpec(this)">
+              Craftsmanship
+              <span class="spec-icon"></span>
+            </button>
+            <div class="spec-body">
+              <p style="font-size:14px;color:var(--muted);line-height:1.8;font-style:italic;font-family:var(--serif);">"Each Sovereign begins as a standard-production device, stripped to its chassis. Our artisans apply 127 microns of 24K gold using an electrolytic deposition process refined over eleven years of practice. The result is a surface that holds its character indefinitely — not a coating, but a transformation."</p>
+            </div>
+          </div>
+          <div class="spec-item">
+            <button class="spec-header" onclick="toggleSpec(this)">
+              Delivery & Packaging
+              <span class="spec-icon"></span>
+            </button>
+            <div class="spec-body">
+              <div class="spec-row"><span class="spec-key">The MIDAS Case</span><span class="spec-val">Magnetic matte-black box</span></div>
+              <div class="spec-row"><span class="spec-key">The Atelier Pouch</span><span class="spec-val">Full-grain leather</span></div>
+              <div class="spec-row"><span class="spec-key">Certificate Folio</span><span class="spec-val">Leather-bound, hand-signed</span></div>
+              <div class="spec-row"><span class="spec-key">Transit</span><span class="spec-val">Insured to declared value</span></div>
+              <div class="spec-row"><span class="spec-key">Lead Time</span><span class="spec-val">21–28 business days</span></div>
+            </div>
+          </div>
+          <div class="spec-item">
+            <button class="spec-header" onclick="toggleSpec(this)">
+              Warranty & Authenticity
+              <span class="spec-icon"></span>
+            </button>
+            <div class="spec-body">
+              <div class="spec-row"><span class="spec-key">Authenticity</span><span class="spec-val">Lifetime guarantee</span></div>
+              <div class="spec-row"><span class="spec-key">Craftsmanship Warranty</span><span class="spec-val">2 years</span></div>
+              <div class="spec-row"><span class="spec-key">Apple Warranty</span><span class="spec-val">Maintained separately</span></div>
+              <div class="spec-row"><span class="spec-key">Verification</span><span class="spec-val">Online via serial number</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== COMMISSION PAGE =================== -->
+<div class="page" id="page-commission">
+  <div class="commission-flow">
+    <div style="text-align:center;margin-bottom:64px;">
+      <span class="section-eyebrow">The Commission Studio</span>
+      <h2>Begin Your Commission.</h2>
+    </div>
+
+    <!-- Progress -->
+    <div class="flow-progress" id="flowProgress">
+      <div class="flow-step active" data-step="1">
+        <div class="step-dot">01</div>
+        <span class="step-label">Object</span>
+      </div>
+      <div class="flow-step" data-step="2">
+        <div class="step-dot">02</div>
+        <span class="step-label">Material</span>
+      </div>
+      <div class="flow-step" data-step="3">
+        <div class="step-dot">03</div>
+        <span class="step-label">Personalise</span>
+      </div>
+      <div class="flow-step" data-step="4">
+        <div class="step-dot">04</div>
+        <span class="step-label">Preview</span>
+      </div>
+      <div class="flow-step" data-step="5">
+        <div class="step-dot">05</div>
+        <span class="step-label">Confirm</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Object -->
+    <div class="commission-panel active" id="step1">
+      <h3 style="margin-bottom:8px;font-weight:300;">What would you like us to transform?</h3>
+      <p style="color:var(--muted);margin-bottom:40px;font-size:14px;">Select the object for your commission.</p>
+      <div class="product-select-grid">
+        <div class="product-select-card selected" onclick="selectProduct(this,'iPhone 17 Pro Max','68,000')">
+          <div class="product-img-placeholder">
+            <svg viewBox="0 0 200 250" style="width:90px;" fill="none"><defs><radialGradient id="sp1" cx="30%" cy="20%" r="80%"><stop offset="0%" stop-color="#F0D97A"/><stop offset="60%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#5C3D0A"/></radialGradient></defs><rect x="30" y="10" width="140" height="230" rx="24" fill="url(#sp1)"/><rect x="40" y="40" width="120" height="180" rx="8" fill="#0A0806"/><rect x="60" y="16" width="50" height="36" rx="8" fill="#8A6E2C" opacity="0.7"/></svg>
+          </div>
+          <span style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px;">iPhone 17 Pro Max</span>
+          <h4 style="font-family:var(--serif);font-weight:300;color:var(--white);margin-bottom:8px;">The Sovereign</h4>
+          <span style="font-size:13px;color:var(--gold);">From 68,000 AED</span>
+        </div>
+        <div class="product-select-card" onclick="selectProduct(this,'Apple Watch Ultra 3','44,000')">
+          <div class="product-img-placeholder">
+            <svg viewBox="0 0 200 250" style="width:90px;" fill="none"><defs><radialGradient id="sp2" cx="30%" cy="20%" r="80%"><stop offset="0%" stop-color="#F0D97A"/><stop offset="60%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#5C3D0A"/></radialGradient></defs><rect x="60" y="70" width="80" height="110" rx="24" fill="url(#sp2)"/><rect x="65" y="50" width="70" height="25" rx="8" fill="#8A6E2C" opacity="0.7"/><rect x="65" y="175" width="70" height="25" rx="8" fill="#8A6E2C" opacity="0.7"/><rect x="71" y="80" width="58" height="92" rx="18" fill="#0A0806"/></svg>
+          </div>
+          <span style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px;">Apple Watch Ultra 3</span>
+          <h4 style="font-family:var(--serif);font-weight:300;color:var(--white);margin-bottom:8px;">The Meridian</h4>
+          <span style="font-size:13px;color:var(--gold);">From 44,000 AED</span>
+        </div>
+        <div class="product-select-card" onclick="selectProduct(this,'Bespoke Gift','POA')">
+          <div class="product-img-placeholder">
+            <svg viewBox="0 0 200 250" style="width:90px;" fill="none"><defs><radialGradient id="sp3" cx="35%" cy="25%" r="70%"><stop offset="0%" stop-color="#F0D97A"/><stop offset="60%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#4A2E06"/></radialGradient></defs><rect x="30" y="90" width="140" height="120" rx="6" fill="url(#sp3)"/><rect x="30" y="58" width="140" height="40" rx="6" fill="#C9A84C" opacity="0.7"/><rect x="92" y="58" width="16" height="152" fill="#8A6022" opacity="0.4"/><rect x="30" y="72" width="140" height="12" fill="#8A6022" opacity="0.4"/><ellipse cx="80" cy="62" rx="16" ry="10" fill="#C9A84C" opacity="0.8" transform="rotate(-20,80,62)"/><ellipse cx="120" cy="62" rx="16" ry="10" fill="#C9A84C" opacity="0.8" transform="rotate(20,120,62)"/><circle cx="100" cy="60" r="10" fill="#E8D5A3"/></svg>
+          </div>
+          <span style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px;">Bespoke Commission</span>
+          <h4 style="font-family:var(--serif);font-weight:300;color:var(--white);margin-bottom:8px;">Carte Blanche</h4>
+          <span style="font-size:13px;color:var(--gold);">Price on Application</span>
+        </div>
+      </div>
+      <div style="text-align:right;margin-top:40px;">
+        <button class="btn-gold" onclick="nextStep(2)">Continue — Material →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Material -->
+    <div class="commission-panel" id="step2">
+      <h3 style="margin-bottom:8px;font-weight:300;">The metal defines the piece.</h3>
+      <p style="color:var(--muted);margin-bottom:40px;font-size:14px;">Choose the material for your commission.</p>
+      <div class="material-grid">
+        <div class="material-card selected" onclick="selectMaterial(this,'24K Yellow Gold, Mirror','+0')">
+          <div class="material-swatch-large swatch-gold" style="width:56px;height:56px;border-radius:50%;"><div class="swatch-inner" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 35%, #F0D97A, #C9A84C, #8A6E2C);"></div></div>
+          <div>
+            <span class="material-name">24K Yellow Gold</span>
+            <span class="material-detail">Mirror or Satin finish · 127 microns</span>
+          </div>
+          <span class="material-price">Included</span>
+        </div>
+        <div class="material-card" onclick="selectMaterial(this,'24K Rose Gold, Mirror','+4,000')">
+          <div style="width:56px;height:56px;border-radius:50%;flex-shrink:0;position:relative;"><div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 35%, #F5C5A3, #E8956D, #B5622C);"></div></div>
+          <div>
+            <span class="material-name">24K Rose Gold</span>
+            <span class="material-detail">Mirror or Satin finish · 127 microns</span>
+          </div>
+          <span class="material-price">+4,000 AED</span>
+        </div>
+        <div class="material-card" onclick="selectMaterial(this,'Platinum, Brushed','+10,000')">
+          <div style="width:56px;height:56px;border-radius:50%;flex-shrink:0;position:relative;"><div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 35%, #EFEFEF, #C0C0C0, #808080);"></div></div>
+          <div>
+            <span class="material-name">Platinum</span>
+            <span class="material-detail">Brushed or Polished · Rhodium coated</span>
+          </div>
+          <span class="material-price">+10,000 AED</span>
+        </div>
+        <div class="material-card" onclick="selectMaterial(this,'18K Solid Gold','Price on Application')">
+          <div style="width:56px;height:56px;border-radius:50%;flex-shrink:0;position:relative;"><div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 35%, #F0D97A, #A0781E, #5C3D0A);border:2px solid rgba(240,217,122,0.4)"></div></div>
+          <div>
+            <span class="material-name">18K Solid Gold</span>
+            <span class="material-detail">Entire chassis cast in solid gold</span>
+          </div>
+          <span class="material-price">POA</span>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:40px;">
+        <button class="btn-ghost" onclick="nextStep(1)" style="padding:16px 36px;"><span>← Back</span></button>
+        <button class="btn-gold" onclick="nextStep(3)">Continue — Personalise →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Personalise -->
+    <div class="commission-panel" id="step3">
+      <h3 style="margin-bottom:8px;font-weight:300;">Make it singular.</h3>
+      <p style="color:var(--muted);margin-bottom:40px;font-size:14px;">Add engraving, a monogram, or diamond accents.</p>
+      <div class="engrave-area">
+        <div class="engrave-preview">
+          <div class="engrave-text-display" id="engraveDisplay">Your Text</div>
+          <div style="position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);">Engraving Preview</div>
+        </div>
+        <div class="engrave-form">
+          <div class="form-field">
+            <span class="form-label">Engraving Text</span>
+            <input class="form-input" type="text" maxlength="40" placeholder="Initials, name, or phrase..." id="engraveInput" oninput="updateEngrave(this.value)">
+            <span class="char-count"><span id="charCount">0</span> / 40</span>
+          </div>
+          <div class="form-field">
+            <span class="form-label">Font Style</span>
+            <div class="variant-pills">
+              <button class="variant-pill active" onclick="selectPill(this)">Serif Italic</button>
+              <button class="variant-pill" onclick="selectPill(this)">Sans Serif</button>
+              <button class="variant-pill" onclick="selectPill(this)">Script</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <span class="form-label">Placement</span>
+            <div class="variant-pills">
+              <button class="variant-pill active" onclick="selectPill(this)">Rear Panel</button>
+              <button class="variant-pill" onclick="selectPill(this)">Side Edge</button>
+              <button class="variant-pill" onclick="selectPill(this)">Camera Island</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <span class="form-label">Diamond Accents</span>
+            <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--stone);border:1px solid var(--border-soft);">
+              <input type="checkbox" id="diamondToggle" style="accent-color:var(--gold);width:16px;height:16px;">
+              <label for="diamondToggle" style="font-size:13px;color:var(--off-white);cursor:none;">Add VVS1 Diamond Pavé</label>
+              <span style="margin-left:auto;font-size:13px;color:var(--gold);font-family:var(--serif);">+22,000 AED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:40px;">
+        <button class="btn-ghost" onclick="nextStep(2)" style="padding:16px 36px;"><span>← Back</span></button>
+        <button class="btn-gold" onclick="nextStep(4)">Continue — Preview →</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Preview -->
+    <div class="commission-panel" id="step4">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+        <div style="background:var(--stone);aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);position:relative;">
+          <svg viewBox="0 0 400 500" style="width:60%;" fill="none">
+            <defs><radialGradient id="prevGold" cx="28%" cy="18%" r="80%"><stop offset="0%" stop-color="#F0D97A"/><stop offset="55%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#4A2E06"/></radialGradient></defs>
+            <rect x="75" y="30" width="250" height="440" rx="38" fill="url(#prevGold)"/>
+            <rect x="91" y="80" width="218" height="330" rx="12" fill="#0A0806"/>
+            <rect x="130" y="44" width="90" height="68" rx="14" fill="#8A6E2C" opacity="0.7"/>
+            <circle cx="158" cy="60" r="11" fill="#1A1612"/><circle cx="206" cy="60" r="11" fill="#1A1612"/>
+            <rect x="312" y="140" width="10" height="70" rx="5" fill="#B8922C" opacity="0.8"/>
+            <rect x="78" y="130" width="10" height="50" rx="5" fill="#B8922C" opacity="0.8"/>
+            <text id="previewEngrave" x="200" y="390" text-anchor="middle" font-size="14" fill="rgba(201,168,76,0.5)" font-family="serif" font-style="italic">Your Text</text>
+          </svg>
+          <div style="position:absolute;bottom:16px;font-size:9px;letter-spacing:0.3em;color:var(--muted);text-transform:uppercase;">Commission Preview</div>
+        </div>
+        <div>
+          <span class="section-eyebrow">Your Commission</span>
+          <div id="summaryLines" style="border-top:1px solid var(--border-soft);margin-top:24px;">
+            <div class="spec-row" style="padding:14px 0;"><span class="spec-key">Object</span><span class="spec-val" id="sumObject">iPhone 17 Pro Max</span></div>
+            <div class="spec-row" style="padding:14px 0;"><span class="spec-key">Material</span><span class="spec-val" id="sumMaterial">24K Yellow Gold, Mirror</span></div>
+            <div class="spec-row" style="padding:14px 0;"><span class="spec-key">Engraving</span><span class="spec-val" id="sumEngrave">None</span></div>
+            <div class="spec-row" style="padding:14px 0;"><span class="spec-key">Delivery</span><span class="spec-val">21–28 days, insured</span></div>
+            <div class="spec-row total" style="padding:20px 0;border-top:1px solid var(--border);margin-top:8px;"><span style="font-size:14px;color:var(--white);">Estimated Total</span><span style="font-family:var(--serif);font-size:22px;color:var(--gold);" id="sumPrice">68,000 AED</span></div>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin:16px 0 32px;line-height:1.6;">This preview is an accurate representation. Artisanal variation of up to 2% is inherent to the process and is part of what makes your commission singular.</p>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:40px;">
+        <button class="btn-ghost" onclick="nextStep(3)" style="padding:16px 36px;"><span>← Back</span></button>
+        <button class="btn-gold" onclick="nextStep(5)">Confirm & Review →</button>
+      </div>
+    </div>
+
+    <!-- Step 5: Confirm -->
+    <div class="commission-panel" id="step5">
+      <div style="max-width:640px;margin:0 auto;text-align:center;">
+        <span class="section-eyebrow">Final Confirmation</span>
+        <h3 style="margin-bottom:16px;font-weight:300;">Your commission is ready.</h3>
+        <p style="color:var(--muted);margin-bottom:48px;font-size:14px;line-height:1.8;">Review your choices below. Once confirmed, your commission enters our atelier queue and an artisan is assigned within 24 hours.</p>
+        <div style="background:var(--stone);border:1px solid var(--border);padding:40px;text-align:left;margin-bottom:32px;">
+          <div class="spec-row" style="padding:14px 0;border-bottom:1px solid var(--border-soft);"><span class="spec-key">Object</span><span class="spec-val" id="sumObject2">iPhone 17 Pro Max</span></div>
+          <div class="spec-row" style="padding:14px 0;border-bottom:1px solid var(--border-soft);"><span class="spec-key">Material</span><span class="spec-val" id="sumMaterial2">24K Yellow Gold</span></div>
+          <div class="spec-row" style="padding:14px 0;border-bottom:1px solid var(--border-soft);"><span class="spec-key">Lead Time</span><span class="spec-val">21–28 business days</span></div>
+          <div class="spec-row" style="padding:20px 0;"><span style="font-size:15px;color:var(--white);">Total</span><span style="font-family:var(--serif);font-size:26px;color:var(--gold);" id="sumPrice2">68,000 AED</span></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;text-align:left;margin-bottom:40px;padding:20px;border:1px solid var(--border-soft);">
+          <input type="checkbox" id="confirmCheck" style="accent-color:var(--gold);width:16px;height:16px;margin-top:2px;flex-shrink:0;">
+          <label for="confirmCheck" style="font-size:13px;color:var(--muted);line-height:1.6;cursor:none;">I understand this is a bespoke commission. Once artisan work begins (within 72 hours of confirmation), cancellation is not possible. A deposit of 50% secures my place in the queue.</label>
+        </div>
+        <button class="btn-gold" style="width:100%;font-size:13px;padding:22px;" onclick="showPage('checkout')">Confirm Commission & Proceed to Payment</button>
+        <div style="margin-top:20px;display:flex;gap:8px;align-items:center;justify-content:center;">
+          <div class="trust-dot"></div>
+          <span style="font-size:11px;color:var(--muted);">Fully insured</span>
+          <div class="trust-dot" style="margin-left:8px;"></div>
+          <span style="font-size:11px;color:var(--muted);">Lifetime authenticity</span>
+          <div class="trust-dot" style="margin-left:8px;"></div>
+          <span style="font-size:11px;color:var(--muted);">50% deposit only</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== CHECKOUT PAGE =================== -->
+<div class="page" id="page-checkout">
+  <div style="padding-top:80px;">
+    <div class="checkout-layout">
+      <div class="checkout-main">
+        <a href="#" style="font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:8px;margin-bottom:48px;" onclick="showPage('commission')">← Return to Commission</a>
+        <div class="checkout-step-nav">
+          <a href="#" class="checkout-step-link active" onclick="showCheckoutStep('details',this)">01 — Details</a>
+          <a href="#" class="checkout-step-link" onclick="showCheckoutStep('delivery',this)">02 — Delivery</a>
+          <a href="#" class="checkout-step-link" onclick="showCheckoutStep('payment',this)">03 — Payment</a>
+        </div>
+
+        <!-- Details -->
+        <div id="checkout-details">
+          <h3 style="font-family:var(--serif);font-size:28px;font-weight:300;margin-bottom:36px;">Client Details</h3>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="form-row">
+              <div class="form-field"><span class="form-label">First Name</span><input class="form-input" type="text" placeholder="Alexander"></div>
+              <div class="form-field"><span class="form-label">Last Name</span><input class="form-input" type="text" placeholder="Al-Rashidi"></div>
+            </div>
+            <div class="form-field"><span class="form-label">Email Address</span><input class="form-input" type="email" placeholder="your@email.com"></div>
+            <div class="form-row">
+              <div class="form-field"><span class="form-label">Country Code</span><input class="form-input" type="text" placeholder="+971" value="+971"></div>
+              <div class="form-field"><span class="form-label">WhatsApp / Mobile</span><input class="form-input" type="tel" placeholder="50 000 0000"></div>
+            </div>
+            <div class="form-field"><span class="form-label">Company (Optional)</span><input class="form-input" type="text" placeholder="Company or family office name"></div>
+            <div style="padding:16px 20px;border:1px solid var(--border-soft);display:flex;align-items:center;gap:12px;margin-top:8px;">
+              <input type="checkbox" id="giftToggle" style="accent-color:var(--gold);width:16px;height:16px;">
+              <label for="giftToggle" style="font-size:13px;color:var(--off-white);cursor:none;">This commission is a gift — ship to a different address</label>
+            </div>
+          </div>
+          <div style="margin-top:36px;">
+            <button class="btn-gold" style="width:100%;padding:20px;" onclick="showCheckoutStep('delivery',document.querySelector('.checkout-step-link:nth-child(2))'))">Continue to Delivery →</button>
+          </div>
+        </div>
+
+        <!-- Delivery (hidden) -->
+        <div id="checkout-delivery" style="display:none;">
+          <h3 style="font-family:var(--serif);font-size:28px;font-weight:300;margin-bottom:36px;">Delivery Address</h3>
+          <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:36px;">
+            <div class="form-field"><span class="form-label">Country</span><input class="form-input" type="text" placeholder="United Arab Emirates"></div>
+            <div class="form-field"><span class="form-label">Address Line 1</span><input class="form-input" type="text" placeholder="Villa / Apartment / Building name"></div>
+            <div class="form-field"><span class="form-label">Address Line 2</span><input class="form-input" type="text" placeholder="Street, District"></div>
+            <div class="form-row">
+              <div class="form-field"><span class="form-label">City</span><input class="form-input" type="text" placeholder="Dubai"></div>
+              <div class="form-field"><span class="form-label">Postal Code</span><input class="form-input" type="text" placeholder="Optional"></div>
+            </div>
+          </div>
+          <h4 style="font-size:13px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;">Delivery Service</h4>
+          <div class="delivery-option selected" onclick="selectDelivery(this)">
+            <div class="delivery-radio"><div class="delivery-radio-inner"></div></div>
+            <div>
+              <span class="delivery-name">Standard Commission Delivery</span>
+              <span class="delivery-detail">Malca-Amit insured courier · 3–5 days after completion</span>
+            </div>
+            <span class="delivery-price">Included</span>
+          </div>
+          <div class="delivery-option" onclick="selectDelivery(this)">
+            <div class="delivery-radio"><div class="delivery-radio-inner"></div></div>
+            <div>
+              <span class="delivery-name">Express Delivery</span>
+              <span class="delivery-detail">Insured private courier · 24h after completion</span>
+            </div>
+            <span class="delivery-price">+1,285 AED</span>
+          </div>
+          <div class="delivery-option" onclick="selectDelivery(this)">
+            <div class="delivery-radio"><div class="delivery-radio-inner"></div></div>
+            <div>
+              <span class="delivery-name">White-Glove Concierge</span>
+              <span class="delivery-detail">In-person delivery by MIDAS representative · UAE & UK only</span>
+            </div>
+            <span class="delivery-price">+4,400 AED</span>
+          </div>
+          <div style="margin-top:36px;">
+            <button class="btn-gold" style="width:100%;padding:20px;" onclick="showCheckoutStep('payment', document.querySelector('.checkout-step-link:nth-child(3))'))">Continue to Payment →</button>
+          </div>
+        </div>
+
+        <!-- Payment (hidden) -->
+        <div id="checkout-payment" style="display:none;">
+          <h3 style="font-family:var(--serif);font-size:28px;font-weight:300;margin-bottom:8px;">Secure Payment</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:36px;">A deposit of 50% (34,000 AED) is collected today. The balance is settled upon completion of your commission.</p>
+          <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:36px;">
+            <div class="form-field"><span class="form-label">Cardholder Name</span><input class="form-input" type="text" placeholder="As it appears on card"></div>
+            <div class="form-field"><span class="form-label">Card Number</span><input class="form-input" type="text" placeholder="•••• •••• •••• ••••" maxlength="19"></div>
+            <div class="form-row">
+              <div class="form-field"><span class="form-label">Expiry</span><input class="form-input" type="text" placeholder="MM / YY" maxlength="7"></div>
+              <div class="form-field"><span class="form-label">Security Code</span><input class="form-input" type="text" placeholder="•••" maxlength="4"></div>
+            </div>
+          </div>
+          <div style="padding:20px;border:1px solid var(--border-soft);margin-bottom:20px;">
+            <p style="font-size:12px;color:var(--muted);margin-bottom:16px;letter-spacing:0.1em;text-transform:uppercase;">Alternative Methods</p>
+            <div style="display:flex;gap:12px;">
+              <button class="variant-pill" style="cursor:none;">Bank Transfer</button>
+              <button class="variant-pill" style="cursor:none;">Bitcoin</button>
+              <button class="variant-pill" style="cursor:none;">Ethereum</button>
+            </div>
+          </div>
+          <button class="btn-gold" style="width:100%;padding:22px;font-size:13px;" onclick="showNotification()">
+            Confirm & Pay Deposit — 34,000 AED
+          </button>
+          <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:16px;">256-bit encrypted · PCI DSS compliant · We never store card data</p>
+        </div>
+      </div>
+
+      <!-- Order Sidebar -->
+      <div class="checkout-sidebar">
+        <h4 style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;">Your Commission</h4>
+        <div class="order-item">
+          <div class="order-item-img">
+            <svg viewBox="0 0 64 64" style="width:36px;" fill="none"><defs><radialGradient id="og" cx="30%" cy="20%" r="80%"><stop offset="0%" stop-color="#F0D97A"/><stop offset="60%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#5C3D0A"/></radialGradient></defs><rect x="12" y="6" width="40" height="52" rx="6" fill="url(#og)"/><rect x="16" y="14" width="32" height="38" rx="2" fill="#0A0806"/></svg>
+          </div>
+          <div style="flex:1;">
+            <span class="order-item-name">The Sovereign</span>
+            <span class="order-item-detail">iPhone 17 Pro Max · 24K Gold · Mirror</span>
+            <span class="order-item-detail" style="display:block;margin-top:2px;">512 GB · Yellow Gold</span>
+          </div>
+          <span class="order-item-price">68,000</span>
+        </div>
+
+        <div style="padding:20px 0;">
+          <div class="order-total-row"><span style="color:var(--muted);">Commission</span><span style="color:var(--off-white);">68,000 AED</span></div>
+          <div class="order-total-row"><span style="color:var(--muted);">Delivery</span><span style="color:var(--off-white);">Included</span></div>
+          <div class="order-total-row"><span style="color:var(--muted);">Certificate & Packaging</span><span style="color:var(--off-white);">Included</span></div>
+          <div class="order-total-row total"><span>Total</span><span style="color:var(--gold);font-family:var(--serif);font-size:20px;">68,000 AED</span></div>
+          <div class="order-total-row deposit"><span style="color:var(--white);font-size:12px;letter-spacing:0.1em;">Deposit due today</span><span style="color:var(--gold);font-family:var(--serif);font-size:18px;">34,000 AED</span></div>
+        </div>
+
+        <div class="trust-badges">
+          <div class="trust-item"><div class="trust-dot"></div>256-bit encrypted checkout</div>
+          <div class="trust-item"><div class="trust-dot"></div>Commission fully insured from day one</div>
+          <div class="trust-item"><div class="trust-dot"></div>Lifetime authenticity certificate</div>
+          <div class="trust-item"><div class="trust-dot"></div>Dedicated commission manager assigned</div>
+          <div class="trust-item"><div class="trust-dot"></div>50% deposit · balance on completion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== ABOUT PAGE =================== -->
+<div class="page" id="page-about">
+  <div style="padding-top:80px;">
+    <div class="about-hero">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(201,168,76,0.05),transparent);"></div>
+      <div style="position:relative;text-align:center;padding:0 60px;">
+        <span class="section-eyebrow">The Maison</span>
+        <h1 style="max-width:700px;margin:0 auto;">The Atelier<br>Behind the Object.</h1>
+      </div>
+    </div>
+
+    <div class="about-stats">
+      <div class="about-stat"><span class="about-stat-num">11</span><span class="about-stat-label">Years of<br>Mastery</span></div>
+      <div class="about-stat"><span class="about-stat-num">47</span><span class="about-stat-label">Countries<br>Delivered</span></div>
+      <div class="about-stat"><span class="about-stat-num">1</span><span class="about-stat-label">Artisan Per<br>Commission</span></div>
+      <div class="about-stat"><span class="about-stat-num">∞</span><span class="about-stat-label">Authenticity<br>Guarantee</span></div>
+    </div>
+
+    <section style="padding:100px 60px;">
+      <div style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:120px;align-items:center;">
+        <div class="about-story">
+          <span class="section-eyebrow">Origin</span>
+          <p>MIDAS Atelier was founded in Dubai in 2014 with a single conviction: that the objects we carry daily deserve to be as extraordinary as the lives they accompany.</p>
+          <p>We do not mass-produce. We commission. Each piece moves through the hands of a single artisan from preparation to certification — a process that takes between 21 and 28 days and tolerates no shortcuts.</p>
+          <p>Our atelier is located in the Dubai Design District. Our clients are located everywhere. We have delivered commissions to 47 countries, discreetly and without exception, insured to full value at every stage.</p>
+        </div>
+        <div style="background:var(--stone);aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);">
+          <svg viewBox="0 0 400 500" style="width:70%;opacity:0.6;" fill="none">
+            <defs><radialGradient id="atelierGrad" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#F0D97A" stop-opacity="0.3"/><stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/></radialGradient></defs>
+            <rect x="50" y="50" width="300" height="400" rx="4" fill="url(#atelierGrad)" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
+            <text x="200" y="220" text-anchor="middle" font-size="80" fill="#C9A84C" font-family="serif" font-weight="100" opacity="0.15">M</text>
+            <text x="200" y="290" text-anchor="middle" font-size="11" fill="#C9A84C" font-family="serif" letter-spacing="8" opacity="0.4">ATELIER</text>
+            <line x1="100" y1="310" x2="300" y2="310" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
+            <text x="200" y="335" text-anchor="middle" font-size="10" fill="#C9A84C" font-family="sans-serif" letter-spacing="4" opacity="0.3">EST. MMXIV</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 60px 120px;">
+      <div style="max-width:1440px;margin:0 auto;">
+        <hr class="gold-line">
+        <div style="text-align:center;padding:80px 0;">
+          <h2 style="margin-bottom:24px;">Begin Your Commission.</h2>
+          <p style="color:var(--muted);max-width:480px;margin:0 auto 40px;font-size:15px;line-height:1.8;">Complimentary consultation. No obligation. Every commission begins with a conversation.</p>
+          <div style="display:flex;gap:16px;justify-content:center;">
+            <button class="btn-gold" onclick="showPage('commission')">Begin Commission</button>
+            <button class="btn-ghost" onclick="openModal()" style="padding:18px 40px;"><span>Private Enquiry</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- FOOTER (shared) -->
+<footer id="siteFooter">
+  <div class="footer-grid">
+    <div>
+      <span class="footer-brand-name">MIDAS</span>
+      <p class="footer-tagline">"Crafted for the unrepeatable."</p>
+      <div class="footer-socials">
+        <div class="footer-social-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B6560" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#6B6560" stroke="none"/></svg></div>
+        <div class="footer-social-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B6560" stroke-width="1.5"><path d="M3 21l7.5-7.5M21 3L3 21M21 3l-7 7.5M21 3H15m6 0v6"/></svg></div>
+        <div class="footer-social-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B6560" stroke-width="1.5"><path d="M21 3L3 10l7 4 4 7 7-18z"/></svg></div>
+      </div>
+    </div>
+    <div>
+      <span class="footer-col-title">Collections</span>
+      <ul class="footer-links">
+        <li><a href="#">Gold Handsets</a></li>
+        <li><a href="#">Timepieces</a></li>
+        <li><a href="#">Bespoke Commissions</a></li>
+        <li><a href="#">Private Client Programme</a></li>
+        <li><a href="#">Limited Editions Archive</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="footer-col-title">Atelier</span>
+      <ul class="footer-links">
+        <li><a href="#">The Maison</a></li>
+        <li><a href="#">Our Craft</a></li>
+        <li><a href="#">Certifications</a></li>
+        <li><a href="#">Journal</a></li>
+        <li><a href="#">Commission a Piece</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="footer-col-title">Client Services</span>
+      <ul class="footer-links">
+        <li><a href="#">Private Enquiry</a></li>
+        <li><a href="#">Delivery & Concierge</a></li>
+        <li><a href="#">Warranty & Guarantee</a></li>
+        <li><a href="#">Authentication Vault</a></li>
+        <li><a href="#">Track My Commission</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 MIDAS Atelier. All Rights Reserved.</span>
+    <div class="footer-legal-links">
+      <a href="#">Privacy Notice</a>
+      <a href="#">Terms of Commission</a>
+      <a href="#">Cookie Preferences</a>
+    </div>
+    <span class="footer-atelier-mark">Made in our Dubai Atelier</span>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let cursorX = 0, cursorY = 0;
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    cursorRing.style.left = e.clientX + 'px';
+    cursorRing.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('button,a,[onclick],[class*="card"],[class*="thumb"],[class*="swatch"],[class*="delivery-option"]').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); cursorRing.classList.add('hover'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); cursorRing.classList.remove('hover'); });
+});
+
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// PAGE SWITCHING
+let currentPage = 'home';
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  document.querySelectorAll('.demo-tab').forEach((t,i) => {
+    const pages = ['home','collection','product','commission','checkout','about'];
+    t.classList.toggle('active', pages[i] === pageId);
+  });
+  window.scrollTo(0, 0);
+  currentPage = pageId;
+  // Show footer on all pages except product (handled separately)
+  document.getElementById('siteFooter').style.display = 'block';
+}
+
+// SPEC ACCORDION
+function toggleSpec(btn) {
+  const item = btn.parentElement;
+  item.classList.toggle('open');
+}
+
+// VARIANT SELECTORS
+function selectPill(el) {
+  el.closest('.variant-pills').querySelectorAll('.variant-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectSwatch(el, price) {
+  el.closest('.swatch-row').querySelectorAll('.material-swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelector('.product-price').innerHTML = price + ' <span style="font-size:18px;color:var(--muted);">AED</span>';
+}
+
+// PRODUCT VIEW SWITCHER
+function setView(viewId, label) {
+  document.querySelectorAll('.product-thumb').forEach(t => t.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('viewLabel').textContent = label;
+  const svg = document.getElementById('productMainView');
+  svg.style.opacity = '0';
+  setTimeout(() => { svg.style.opacity = '1'; }, 200);
+}
+
+// COMMISSION FLOW STATE
+const commissionState = {
+  product: 'iPhone 17 Pro Max',
+  price: 68000,
+  material: '24K Yellow Gold, Mirror',
+  engrave: ''
+};
+
+function nextStep(stepNum) {
+  document.querySelectorAll('.commission-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('step' + stepNum).classList.add('active');
+  document.querySelectorAll('.flow-step').forEach((s, i) => {
+    s.classList.remove('active');
+    if (i < stepNum - 1) s.classList.add('done');
+    else s.classList.remove('done');
+    if (i === stepNum - 1) s.classList.add('active');
+  });
+  if (stepNum === 4) updatePreview();
+  if (stepNum === 5) updateConfirm();
+  window.scrollTo(0, 0);
+}
+
+function selectProduct(el, name, price) {
+  document.querySelectorAll('.product-select-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  commissionState.product = name;
+  commissionState.price = isNaN(parseInt(price)) ? 0 : parseInt(price.replace(',',''));
+}
+
+function selectMaterial(el, name, extra) {
+  document.querySelectorAll('.material-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  commissionState.material = name;
+}
+
+let engraveText = '';
+function updateEngrave(val) {
+  engraveText = val;
+  document.getElementById('engraveDisplay').textContent = val || 'Your Text';
+  document.getElementById('charCount').textContent = val.length;
+  commissionState.engrave = val;
+}
+
+function updatePreview() {
+  document.getElementById('previewEngrave').textContent = commissionState.engrave || '';
+  document.getElementById('sumObject').textContent = commissionState.product;
+  document.getElementById('sumMaterial').textContent = commissionState.material;
+  document.getElementById('sumEngrave').textContent = commissionState.engrave || 'None';
+  document.getElementById('sumPrice').textContent = commissionState.price.toLocaleString() + ' AED';
+}
+
+function updateConfirm() {
+  document.getElementById('sumObject2').textContent = commissionState.product;
+  document.getElementById('sumMaterial2').textContent = commissionState.material;
+  document.getElementById('sumPrice2').textContent = commissionState.price.toLocaleString() + ' AED';
+}
+
+// CHECKOUT STEPS
+function showCheckoutStep(stepId, linkEl) {
+  ['details','delivery','payment'].forEach(s => {
+    const el = document.getElementById('checkout-' + s);
+    if (el) el.style.display = s === stepId ? 'block' : 'none';
+  });
+  document.querySelectorAll('.checkout-step-link').forEach(l => l.classList.remove('active'));
+  if (linkEl) linkEl.classList.add('active');
+  else {
+    const idx = ['details','delivery','payment'].indexOf(stepId);
+    document.querySelectorAll('.checkout-step-link')[idx]?.classList.add('active');
+  }
+}
+
+// DELIVERY OPTION
+function selectDelivery(el) {
+  document.querySelectorAll('.delivery-option').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// MODAL
+function openModal() { document.getElementById('consultModal').classList.add('open'); }
+function closeModal() { document.getElementById('consultModal').classList.remove('open'); }
+document.getElementById('consultModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+// NOTIFICATION
+function showNotification() {
+  const n = document.getElementById('notification');
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 5000);
+}
+
+// CURRENCY SWITCH
+document.querySelectorAll('.nav-currency span').forEach(s => {
+  s.addEventListener('click', () => {
+    document.querySelectorAll('.nav-currency span').forEach(x => x.classList.remove('active'));
+    s.classList.add('active');
+  });
+});
+
+// INTERSECTION OBSERVER for scroll animations
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      entry.target.classList.remove('hidden');
+    }
+  });
+}, observerOptions);
+document.querySelectorAll('.pillar-card, .process-card, .testimonial, .journal-card').forEach(el => {
+  el.classList.add('hidden');
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
